@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Quote Calculator | Get Your Estimate in 60 Seconds</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 25px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #444;
+            font-size: 0.95rem;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+        .service-option {
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        .service-option:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+        .service-option.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea15, #764ba215);
+        }
+        .service-option .icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        .service-option h3 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+        .service-option p {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        .range-container {
+            margin-top: 10px;
+        }
+        input[type="range"] {
+            width: 100%;
+            margin: 10px 0;
+        }
+        .range-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: #666;
+        }
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        .result-card {
+            display: none;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+        .result-card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        .quote-amount {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 20px 0;
+        }
+        .quote-details {
+            background: rgba(255,255,255,0.2);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .quote-details p {
+            margin: 8px 0;
+            font-size: 0.95rem;
+        }
+        .next-steps {
+            background: white;
+            color: #333;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+        .next-steps h3 {
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+        .next-steps ul {
+            list-style: none;
+            padding: 0;
+        }
+        .next-steps li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        .next-steps li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #38ef7d;
+            font-weight: bold;
+        }
+        .contact-info {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+        }
+        .contact-info p {
+            margin: 5px 0;
+            font-size: 0.9rem;
+        }
+        .hidden { display: none; }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .complexity-options {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .complexity-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        .complexity-btn:hover, .complexity-btn.active {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea15, #764ba215);
+        }
+        .timeline-display {
+            font-weight: 600;
+            color: #667eea;
+            font-size: 1.1rem;
+        }
+        @media (max-width: 600px) {
+            .header h1 { font-size: 1.8rem; }
+            .card { padding: 25px; }
+            .service-grid { grid-template-columns: 1fr; }
+            .quote-amount { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Project Quote Calculator</h1>
+            <p>Get an instant estimate for your design, marketing, or data project</p>
+        </div>
+
+        <!-- STEP 1: Service Selection -->
+        <div class="card" id="step1">
+            <div class="form-group">
+                <label>What service do you need?</label>
+                <div class="service-grid">
+                    <div class="service-option" data-service="design" data-rate="75">
+                        <div class="icon">🎨</div>
+                        <h3>Design</h3>
+                        <p>Branding, UI/UX, Social Media</p>
+                    </div>
+                    <div class="service-option" data-service="marketing" data-rate="85">
+                        <div class="icon">📈</div>
+                        <h3>Marketing</h3>
+                        <p>Strategy, Campaigns, SEO</p>
+                    </div>
+                    <div class="service-option" data-service="data" data-rate="95">
+                        <div class="icon">📊</div>
+                        <h3>Data Analysis</h3>
+                        <p>Reports, Dashboards, Insights</p>
+                    </div>
+                    <div class="service-option" data-service="combo" data-rate="80">
+                        <div class="icon">🚀</div>
+                        <h3>Full Package</h3>
+                        <p>Design + Marketing + Data</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 2: Project Details -->
+        <div class="card hidden" id="step2">
+            <div class="form-group">
+                <label>Project Complexity</label>
+                <div class="complexity-options">
+                    <button class="complexity-btn" data-complexity="1" data-multiplier="1">Simple<br><small>1-2 deliverables</small></button>
+                    <button class="complexity-btn" data-complexity="2" data-multiplier="1.5">Standard<br><small>3-5 deliverables</small></button>
+                    <button class="complexity-btn" data-complexity="3" data-multiplier="2.5">Complex<br><small>6+ deliverables</small></button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Estimated Hours Needed: <span id="hoursValue">20</span> hours</label>
+                <div class="range-container">
+                    <input type="range" id="hoursRange" min="5" max="200" value="20" step="5">
+                    <div class="range-labels">
+                        <span>5 hrs</span>
+                        <span>100 hrs</span>
+                        <span>200 hrs</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Timeline</label>
+                <select id="timeline">
+                    <option value="1.5">🚀 Rush (Under 1 week) — +50%</option>
+                    <option value="1.2">⚡ Fast (1-2 weeks) — +20%</option>
+                    <option value="1" selected>📅 Standard (2-4 weeks)</option>
+                    <option value="0.9">🐢 Flexible (1+ months) — -10%</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" id="clientName" placeholder="John Doe" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="clientEmail" placeholder="john@company.com" required>
+            </div>
+
+            <div class="form-group">
+                <label>Company (Optional)</label>
+                <input type="text" id="clientCompany" placeholder="Your Company">
+            </div>
+
+            <div class="form-group">
+                <label>Project Description</label>
+                <textarea id="projectDesc" rows="4" placeholder="Tell me about your project goals, target audience, and any specific requirements..."></textarea>
+            </div>
+
+            <button class="btn" id="calculateBtn">📊 Calculate My Quote</button>
+        </div>
+
+        <!-- RESULT -->
+        <div class="card result-card hidden" id="resultCard">
+            <h2>🎯 Your Project Estimate</h2>
+            <div class="quote-amount" id="quoteAmount">$0</div>
+            <div class="quote-details">
+                <p><strong>Service:</strong> <span id="resultService">-</span></p>
+                <p><strong>Complexity:</strong> <span id="resultComplexity">-</span></p>
+                <p><strong>Estimated Hours:</strong> <span id="resultHours">-</span></p>
+                <p><strong>Timeline:</strong> <span id="resultTimeline">-</span></p>
+                <p><strong>Hourly Rate:</strong> <span id="resultRate">-</span></p>
+            </div>
+
+            <div class="next-steps">
+                <h3>What happens next?</h3>
+                <ul>
+                    <li>I'll review your project details within 24 hours</li>
+                    <li>You'll receive a detailed proposal with breakdown</li>
+                    <li>We schedule a free 30-min strategy call</li>
+                    <li>Project kicks off upon agreement</li>
+                </ul>
+            </div>
+
+            <div class="contact-info">
+                <p><strong>Questions?</strong> Email me directly</p>
+                <p>📧 ayoubabriche0@gmail.com</p>
+                <p>💼 LinkedIn: linkedin.com/in/ayoubabriche</p>
+            </div>
+
+            <button class="btn" onclick="location.reload()" style="margin-top: 20px; background: white; color: #667eea;">Start New Quote</button>
+        </div>
+
+        <!-- LEADS DASHBOARD (Hidden by default, access via URL: ?admin=true) -->
+        <div class="card hidden" id="adminPanel">
+            <h2>🔒 Lead Dashboard</h2>
+            <p style="margin-bottom: 20px; color: #666;">Your captured leads and quotes</p>
+            <div id="leadsList"></div>
+            <button class="btn" onclick="clearLeads()" style="background: #e74c3c; margin-top: 20px;">Clear All Leads</button>
+        </div>
+    </div>
+
+    <script>
+        // State
+        let selectedService = null;
+        let selectedComplexity = null;
+        let leads = JSON.parse(localStorage.getItem('projectLeads') || '[]');
+
+        // Service Selection
+        document.querySelectorAll('.service-option').forEach(option => {
+            option.addEventListener('click', () => {
+                document.querySelectorAll('.service-option').forEach(o => o.classList.remove('selected'));
+                option.classList.add('selected');
+                selectedService = {
+                    type: option.dataset.service,
+                    rate: parseInt(option.dataset.rate),
+                    name: option.querySelector('h3').textContent
+                };
+                document.getElementById('step2').classList.remove('hidden');
+                document.getElementById('step2').classList.add('fade-in');
+                document.getElementById('step2').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Complexity Selection
+        document.querySelectorAll('.complexity-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.complexity-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                selectedComplexity = {
+                    level: parseInt(btn.dataset.complexity),
+                    multiplier: parseFloat(btn.dataset.multiplier),
+                    name: btn.textContent.split('\n')[0]
+                };
+            });
+        });
+
+        // Hours Range
+        const hoursRange = document.getElementById('hoursRange');
+        const hoursValue = document.getElementById('hoursValue');
+        hoursRange.addEventListener('input', () => {
+            hoursValue.textContent = hoursRange.value;
+        });
+
+        // Calculate Quote
+        document.getElementById('calculateBtn').addEventListener('click', () => {
+            if (!selectedService) {
+                alert('Please select a service first!');
+                return;
+            }
+            if (!selectedComplexity) {
+                alert('Please select project complexity!');
+                return;
+            }
+            if (!document.getElementById('clientName').value || !document.getElementById('clientEmail').value) {
+                alert('Please fill in your name and email!');
+                return;
+            }
+
+            const hours = parseInt(hoursRange.value);
+            const timelineMultiplier = parseFloat(document.getElementById('timeline').value);
+            const baseRate = selectedService.rate;
+
+            // Calculate
+            const adjustedHours = hours * selectedComplexity.multiplier;
+            const subtotal = adjustedHours * baseRate;
+            const total = Math.round(subtotal * timelineMultiplier);
+
+            // Display Results
+            document.getElementById('quoteAmount').textContent = '$' + total.toLocaleString();
+            document.getElementById('resultService').textContent = selectedService.name;
+            document.getElementById('resultComplexity').textContent = selectedComplexity.name;
+            document.getElementById('resultHours').textContent = Math.round(adjustedHours) + ' hours';
+            document.getElementById('resultTimeline').textContent = document.getElementById('timeline').options[document.getElementById('timeline').selectedIndex].text;
+            document.getElementById('resultRate').textContent = '$' + baseRate + '/hr';
+
+            // Save Lead
+            const lead = {
+                id: Date.now(),
+                date: new Date().toLocaleString(),
+                name: document.getElementById('clientName').value,
+                email: document.getElementById('clientEmail').value,
+                company: document.getElementById('clientCompany').value,
+                service: selectedService.name,
+                complexity: selectedComplexity.name,
+                hours: Math.round(adjustedHours),
+                rate: baseRate,
+                total: total,
+                timeline: document.getElementById('timeline').options[document.getElementById('timeline').selectedIndex].text,
+                description: document.getElementById('projectDesc').value
+            };
+
+            leads.unshift(lead);
+            localStorage.setItem('projectLeads', JSON.stringify(leads));
+
+            // Show Result
+            document.getElementById('resultCard').classList.remove('hidden');
+            document.getElementById('resultCard').classList.add('fade-in');
+            document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Admin Panel
+        if (window.location.search.includes('admin=true')) {
+            document.getElementById('adminPanel').classList.remove('hidden');
+            renderLeads();
+        }
+
+        function renderLeads() {
+            const container = document.getElementById('leadsList');
+            if (leads.length === 0) {
+                container.innerHTML = '<p style="color: #666; text-align: center; padding: 40px;">No leads yet. Share your calculator link!</p>';
+                return;
+            }
+
+            let html = '<div style="overflow-x: auto;"><table style="width: 100%; border-collapse: collapse;">';
+            html += '<thead><tr style="background: #f8f9fa;">';
+            html += '<th style="padding: 12px; text-align: left; border-bottom: 2px solid #dee2e6;">Date</th>';
+            html += '<th style="padding: 12px; text-align: left; border-bottom: 2px solid #dee2e6;">Name</th>';
+            html += '<th style="padding: 12px; text-align: left; border-bottom: 2px solid #dee2e6;">Email</th>';
+            html += '<th style="padding: 12px; text-align: left; border-bottom: 2px solid #dee2e6;">Service</th>';
+            html += '<th style="padding: 12px; text-align: right; border-bottom: 2px solid #dee2e6;">Quote</th>';
+            html += '</tr></thead><tbody>';
+
+            leads.forEach(lead => {
+                html += `<tr style="border-bottom: 1px solid #eee;">`;
+                html += `<td style="padding: 12px;">${lead.date}</td>`;
+                html += `<td style="padding: 12px;"><strong>${lead.name}</strong><br><small style="color: #666;">${lead.company || 'No company'}</small></td>`;
+                html += `<td style="padding: 12px;"><a href="mailto:${lead.email}" style="color: #667eea;">${lead.email}</a></td>`;
+                html += `<td style="padding: 12px;">${lead.service}<br><small style="color: #666;">${lead.complexity}</small></td>`;
+                html += `<td style="padding: 12px; text-align: right; font-weight: 600; color: #11998e;">$${lead.total.toLocaleString()}</td>`;
+                html += `</tr>`;
+                if (lead.description) {
+                    html += `<tr><td colspan="5" style="padding: 0 12px 12px; color: #666; font-size: 0.9rem;"><strong>Description:</strong> ${lead.description}</td></tr>`;
+                }
+            });
+
+            html += '</tbody></table></div>';
+
+            // Summary stats
+            const totalValue = leads.reduce((sum, l) => sum + l.total, 0);
+            const avgQuote = Math.round(totalValue / leads.length);
+            html += `<div style="margin-top: 20px; padding: 20px; background: #f8f9fa; border-radius: 10px;">`;
+            html += `<p><strong>Total Leads:</strong> ${leads.length}</p>`;
+            html += `<p><strong>Total Pipeline Value:</strong> $${totalValue.toLocaleString()}</p>`;
+            html += `<p><strong>Average Quote:</strong> $${avgQuote.toLocaleString()}</p>`;
+            html += `</div>`;
+
+            container.innerHTML = html;
+        }
+
+        function clearLeads() {
+            if (confirm('Are you sure you want to delete all leads?')) {
+                leads = [];
+                localStorage.removeItem('projectLeads');
+                renderLeads();
+            }
+        }
+    </script>
+</body>
+</html>

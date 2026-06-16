@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayoub Abriche — Design, Marketing & Data</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --text: #333;
+            --text-light: #666;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 60px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .hero-content { position: relative; z-index: 1; max-width: 800px; }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+        .hero p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 16px 36px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            display: inline-block;
+        }
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: white;
+        }
+
+        /* STATS BAR */
+        .stats-bar {
+            background: var(--dark);
+            color: white;
+            padding: 40px 20px;
+        }
+        .stats-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+        .stat-item h3 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        .stat-item p {
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 80px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* SERVICES */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .service-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border: 1px solid #eee;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+        }
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        .service-card p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+        .service-features {
+            list-style: none;
+        }
+        .service-features li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: var(--text-light);
+        }
+        .service-features li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* HOW IT WORKS */
+        .how-it-works {
+            background: var(--light);
+        }
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        .step-card {
+            text-align: center;
+            padding: 30px;
+        }
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+        .step-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        .step-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* CALCULATOR CTA */
+        .calculator-cta {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            text-align: center;
+            border-radius: 30px;
+            padding: 60px 40px;
+            margin: 40px auto;
+        }
+        .calculator-cta h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+        .calculator-cta p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* TESTIMONIALS */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .testimonial-card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.06);
+            border: 1px solid #eee;
+        }
+        .testimonial-card .stars {
+            color: #ffc107;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+        .testimonial-card p {
+            font-style: italic;
+            color: var(--text);
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .testimonial-author .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        .testimonial-author .name {
+            font-weight: 600;
+            color: var(--dark);
+        }
+        .testimonial-author .role {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* FAQ */
+        .faq-item {
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+            overflow: hidden;
+        }
+        .faq-question {
+            padding: 25px 30px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--dark);
+            transition: background 0.3s;
+        }
+        .faq-question:hover {
+            background: #f8f9fa;
+        }
+        .faq-question .icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+        .faq-item.active .faq-question .icon {
+            transform: rotate(45deg);
+        }
+        .faq-answer {
+            padding: 0 30px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s;
+            color: var(--text-light);
+        }
+        .faq-item.active .faq-answer {
+            padding: 0 30px 25px;
+            max-height: 300px;
+        }
+
+        /* FOOTER CTA */
+        .footer-cta {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+        .footer-cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        .footer-cta p {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            margin-bottom: 40px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #111;
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.9rem;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+        nav .logo {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--dark);
+            text-decoration: none;
+        }
+        nav .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        nav .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        nav .nav-links a:hover {
+            color: var(--primary);
+        }
+        nav .nav-cta {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 10px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 15px 20px; }
+            nav .nav-links { display: none; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1.1rem; }
+            section { padding: 60px 20px; }
+            .section-header h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="#" class="logo">Ayoub Abriche</a>
+        <div class="nav-links">
+            <a href="#services">Services</a>
+            <a href="#how">How It Works</a>
+            <a href="#testimonials">Testimonials</a>
+            <a href="#faq">FAQ</a>
+            <a href="https://ayoubabriche.github.io/quote-calculator" class="nav-cta">Get a Quote</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">🚀 Available for New Projects</div>
+            <h1>I Help Businesses Grow Through Design, Marketing & Data</h1>
+            <p>Strategic design, data-driven marketing, and actionable analytics — delivered fast, priced transparently, measured by results.</p>
+            <div class="hero-buttons">
+                <a href="https://ayoubabriche.github.io/quote-calculator" class="btn btn-primary">💰 Get an Instant Quote</a>
+                <a href="#services" class="btn btn-outline">See My Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <div class="stats-bar">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>50+</h3>
+                <p>Projects Delivered</p>
+            </div>
+            <div class="stat-item">
+                <h3>$XXXk</h3>
+                <p>Revenue Generated for Clients</p>
+            </div>
+            <div class="stat-item">
+                <h3>98%</h3>
+                <p>Client Satisfaction</p>
+            </div>
+            <div class="stat-item">
+                <h3>2-4</h3>
+                <p>Week Delivery Time</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SERVICES -->
+    <section id="services">
+        <div class="section-header">
+            <h2>What I Do</h2>
+            <p>Three core services, one goal: helping your business grow with clarity and confidence.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🎨</div>
+                <h3>Design</h3>
+                <p>Visual identity and user experiences that convert visitors into customers.</p>
+                <ul class="service-features">
+                    <li>Brand Identity & Logo Design</li>
+                    <li>UI/UX Design for Web & Mobile</li>
+                    <li>Social Media Graphics</li>
+                    <li>Presentation & Pitch Decks</li>
+                    <li>Marketing Collateral</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📈</div>
+                <h3>Marketing</h3>
+                <p>Data-backed strategies that attract, engage, and convert your ideal audience.</p>
+                <ul class="service-features">
+                    <li>Marketing Strategy & Planning</li>
+                    <li>Email Marketing Campaigns</li>
+                    <li>SEO & Content Strategy</li>
+                    <li>Social Media Management</li>
+                    <li>Conversion Rate Optimization</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📊</div>
+                <h3>Data Analysis</h3>
+                <p>Turn raw data into actionable insights that drive smarter decisions.</p>
+                <ul class="service-features">
+                    <li>Custom Dashboards & Reports</li>
+                    <li>Customer Behavior Analysis</li>
+                    <li>Marketing Performance Tracking</li>
+                    <li>A/B Testing & Experimentation</li>
+                    <li>Automated Data Pipelines</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how-it-works" id="how">
+        <div class="section-header">
+            <h2>How It Works</h2>
+            <p>Simple, transparent, and built for busy founders and teams.</p>
+        </div>
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h3>Get Your Quote</h3>
+                <p>Use my instant quote calculator to see pricing in 60 seconds. No calls, no pressure.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h3>Strategy Call</h3>
+                <p>Book a free 30-min call to refine scope, timeline, and deliverables.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h3>Project Kickoff</h3>
+                <p>Sign the agreement, pay 50% deposit, and I start within 48 hours.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">4</div>
+                <h3>Deliver & Iterate</h3>
+                <p>Regular updates, feedback rounds, and final delivery with full ownership.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALCULATOR CTA -->
+    <section>
+        <div class="calculator-cta">
+            <h2>Get Your Project Estimate in 60 Seconds</h2>
+            <p>No calls, no commitment. Just transparent pricing based on your scope, complexity, and timeline.</p>
+            <a href="https://ayoubabriche.github.io/quote-calculator" class="btn btn-primary" style="font-size: 1.1rem; padding: 18px 40px;">🧮 Calculate My Quote</a>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials">
+        <div class="section-header">
+            <h2>What Clients Say</h2>
+            <p>Real results from real projects. (Replace with your actual testimonials)</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p>"Ayoub Abriche completely transformed our brand identity. The new design increased our demo requests by 40% in the first month. Incredible ROI."</p>
+                <div class="testimonial-author">
+                    <div class="avatar">JD</div>
+                    <div>
+                        <div class="name">Jane Doe</div>
+                        <div class="role">CEO, TechStartup Inc.</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p>"The data dashboard Ayoub Abriche built gave us insights we never had before. We finally understand our customer journey and can optimize it."</p>
+                <div class="testimonial-author">
+                    <div class="avatar">MS</div>
+                    <div>
+                        <div class="name">Mark Smith</div>
+                        <div class="role">Marketing Director, E-commerce Co.</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p>"Fast, professional, and the quote calculator made budgeting so easy. No surprises, just great work delivered on time."</p>
+                <div class="testimonial-author">
+                    <div class="avatar">AL</div>
+                    <div>
+                        <div class="name">Anna Lee</div>
+                        <div class="role">Founder, SaaS Platform</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+        <div class="section-header">
+            <h2>Frequently Asked Questions</h2>
+            <p>Everything you need to know before we work together.</p>
+        </div>
+        <div class="faq-list">
+            <div class="faq-item active">
+                <div class="faq-question">
+                    How accurate is the quote calculator?
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    The calculator gives a ballpark estimate based on industry-standard rates and the scope you describe. During our strategy call, we'll refine the exact scope, timeline, and final price. Most final quotes fall within ±15% of the calculator estimate.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    What is your typical turnaround time?
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Most projects are delivered within 2-4 weeks. Simple projects (under 20 hours) can be done in 1 week. Complex projects (100+ hours) may take 6-8 weeks. Rush delivery is available for an additional fee.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    Do you offer ongoing support after delivery?
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Yes! I offer monthly retainer packages for ongoing design, marketing, and data support. Retainer clients get priority scheduling and a discounted hourly rate. We can discuss this during our strategy call.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    What is your payment structure?
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    For project-based work: 50% deposit to kick off, 50% upon final delivery. For retainers: Monthly billing at the start of each month. I accept bank transfer, PayPal, and Wise.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    Can you work with my existing team/tools?
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Absolutely. I integrate seamlessly with your team and tools — Figma, Notion, Slack, Google Workspace, HubSpot, Google Analytics, and more. I'll adapt to your workflow, not the other way around.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER CTA -->
+    <div class="footer-cta">
+        <h2>Ready to Start Your Project?</h2>
+        <p>Get a transparent quote in 60 seconds, then let's build something great together.</p>
+        <a href="https://ayoubabriche.github.io/quote-calculator" class="btn btn-primary" style="font-size: 1.2rem; padding: 20px 50px;">🚀 Get My Quote Now</a>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Ayoub Abriche. Built with 💜 for results.</p>
+        <p style="margin-top: 10px;">
+            <a href="mailto:ayoubabriche0@gmail.com" style="color: var(--primary); text-decoration: none;">Email</a> • 
+            <a href="https://linkedin.com/in/ayoubabriche" style="color: var(--primary); text-decoration: none;">LinkedIn</a> • 
+            <a href="https://twitter.com/ayoubabriche" style="color: var(--primary); text-decoration: none;">Twitter</a>
+        </p>
+    </footer>
+
+    <script>
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(q => {
+            q.addEventListener('click', () => {
+                const item = q.parentElement;
+                const isActive = item.classList.contains('active');
+
+                // Close all
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+
+                // Open clicked if it wasn't active
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            } else {
+                nav.style.boxShadow = '0 2px 20px rgba(0,0,0,0.05)';
+            }
+        });
+    </script>
+</body>
+</html>
